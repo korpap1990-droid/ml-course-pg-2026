@@ -110,12 +110,13 @@ Więcej: [instalacja i uruchamianie Jupytera](https://jupyter.org/install).
 
 ### Przy kolejnych zajęciach
 
-Nie instalujesz niczego od nowa. Wystarczy:
+Nie instalujesz wszystkiego od nowa — wystarczy pobrać nowe materiały i doinstalować biblioteki, które doszły (np. `umap-learn` na Zajęcia 4):
 
 ```bash
 cd Documents/ml-course-pg-2026
 git pull                          # pobierz nowe materiały
 .venv\Scripts\activate            # Windows (macOS/Linux: source .venv/bin/activate)
+pip install -r requirements.txt   # doinstaluje tylko to, czego brakuje
 jupyter notebook
 ```
 
@@ -128,6 +129,7 @@ jupyter notebook
 | `python` / `git` „nie jest rozpoznawany” | zamknij i otwórz terminal po instalacji; na Windows zainstaluj Pythona ponownie z zaznaczonym „Add python.exe to PATH” |
 | `ModuleNotFoundError: No module named 'sklearn'` | środowisko nie jest aktywne — aktywuj je (krok 4) i uruchom `jupyter notebook` jeszcze raz |
 | `ImportError: cannot import name 'root_mean_squared_error'` | masz za stary scikit-learn — w aktywnym środowisku: `pip install --upgrade -r requirements.txt` |
+| `ModuleNotFoundError: No module named 'umap'` (lub `xgboost`, `lightgbm`, `catboost`) | po `git pull` doszły nowe biblioteki — w aktywnym środowisku: `pip install -r requirements.txt` |
 | `FileNotFoundError` przy wczytywaniu danych | uruchom Jupytera z folderu `ml-course-pg-2026`, a notebook otwórz z jego folderu (np. `01-wprowadzenie`) |
 
 ---
@@ -150,8 +152,12 @@ Colab uruchamia notebooki w przeglądarce, na serwerach Google. Wszystkie potrze
    | 3 — demo: drzewo decyzyjne | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ml-course-pg/ml-course-pg-2026/blob/main/03-drzewa/01_demo_drzewo_decyzyjne.ipynb) `01_demo_drzewo_decyzyjne.ipynb` |
    | 3 — demo: zespoły drzew | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ml-course-pg/ml-course-pg-2026/blob/main/03-drzewa/02_demo_zespoly_drzew.ipynb) `02_demo_zespoly_drzew.ipynb` |
    | 3 — zadanie grupowe | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ml-course-pg/ml-course-pg-2026/blob/main/03-drzewa/03_zadanie_grupowe_kredyty.ipynb) `03_zadanie_grupowe_kredyty.ipynb` |
+   | 4 — demo: redukcja wymiarowości | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ml-course-pg/ml-course-pg-2026/blob/main/04-nienadzorowane/01_demo_redukcja_wymiarowosci.ipynb) `01_demo_redukcja_wymiarowosci.ipynb` |
+   | 4 — demo: klasteryzacja | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ml-course-pg/ml-course-pg-2026/blob/main/04-nienadzorowane/02_demo_klasteryzacja.ipynb) `02_demo_klasteryzacja.ipynb` |
 
    **Zajęcia 3 w Colabie:** XGBoost i LightGBM są zwykle zainstalowane, CatBoost trzeba doinstalować w pierwszej komórce: `!pip install catboost`.
+
+   **Zajęcia 4 w Colabie:** UMAP trzeba doinstalować w pierwszej komórce: `!pip install umap-learn` (bez niego notebooki działają — komórki z UMAP zostaną pominięte).
 
    Każdy inny notebook otworzysz przez **<https://colab.research.google.com>** → **File → Open notebook → GitHub** → wklej `ml-course-pg/ml-course-pg-2026`.
 3. **Zapisz własną kopię:** **File → Save a copy in Drive**. Bez tego Twoje zmiany przepadną po zamknięciu karty.
